@@ -1,11 +1,12 @@
 const pages = [
-  ["/", "About"],
+  ["/index.html", "About"],
   ["/plans/", "Plans"],
   ["/why-rise/", "Why Rise"],
   ["/privacy-policy/", "Privacy Policy"],
 ];
 
-const currentPath = location.pathname.replace(/(?:index\.html)?\/?$/, "/");
+const normalizePath = path => path.replace(/(?:index\.html)?\/?$/, "/");
+const currentPath = normalizePath(location.pathname);
 const stylesheet = document.createElement("link");
 stylesheet.rel = "stylesheet";
 stylesheet.href = new URL("./page-switcher.css", import.meta.url);
@@ -22,7 +23,7 @@ for (const [href, label] of pages) {
   const link = document.createElement("a");
   link.href = href;
   link.textContent = label;
-  if (href === currentPath) link.setAttribute("aria-current", "page");
+  if (normalizePath(href) === currentPath) link.setAttribute("aria-current", "page");
   links.append(link);
 }
 
